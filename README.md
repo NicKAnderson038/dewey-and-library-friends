@@ -4,8 +4,6 @@
 
 <p align="center">
   <strong>▶ <a href="https://dewey-and-library-friends.pages.dev">Play Dewey and Library Friends</a></strong>
-  <br />
-  <em>Placeholder link — swap in the real Cloudflare Pages URL once deployed.</em>
 </p>
 
 # Dewey and Library Friends
