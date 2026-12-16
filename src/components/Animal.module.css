@@ -1,0 +1,36 @@
+.animal {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: bob 2.6s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-4%) rotate(1deg); }
+}
+
+.eyes {
+  animation: blink 4.2s infinite;
+  transform-origin: 50% 46%;
+}
+
+@keyframes blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.12); }
+}
+
+.tail {
+  animation: wag 1.8s ease-in-out infinite;
+  transform-origin: 82% 78%;
+}
+
+@keyframes wag {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(7deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animal, .eyes, .tail { animation: none; }
+}

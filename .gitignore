@@ -1,0 +1,18 @@
+# dependencies / build output
+node_modules/
+dist/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# secrets — never commit these (example files stay tracked)
+.env*
+!.env.example
+.dev.vars*
+!.dev.vars.example
+*.local
+.wrangler/
+
+# misc
+.DS_Store
+*.log
