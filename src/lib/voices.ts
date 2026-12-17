@@ -7,8 +7,8 @@ export interface VoiceLike {
 
 // Common British voice names across platforms (best-effort heuristics;
 // actual availability depends on the visitor's device).
-const FEMALE_HINTS = ['female', 'kate', 'serena', 'stephanie', 'libby', 'sonia', 'hazel', 'susan', 'fiona']
-const MALE_HINTS = ['male', 'daniel', 'george', 'ryan', 'arthur', 'brian', 'oliver', 'thomas']
+const FEMALE_HINTS = ['female','zira','samantha','serena','kate','stephanie','fiona','moira','tessa','veena','karen','catherine','hazel','susan','libby','mia','sonia','aria','jenny','emma','amy','joanna','salli','kendra','kimberly','ivy','nicole','alice','amelie']
+const MALE_HINTS = ['male','david','daniel','george','arthur','brian','ryan','thomas','oliver','james','christopher','eric','guy','matthew','justin','joey','russell']
 
 const isBritish = (v: VoiceLike) => v.lang.toLowerCase().replace('_', '-').startsWith('en-gb')
 const matchesGender = (v: VoiceLike, gender: VoiceGender) => {

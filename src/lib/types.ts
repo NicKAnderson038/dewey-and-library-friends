@@ -5,42 +5,50 @@ export interface Character {
   name: string
   species: string
   role: string
-  bio: string
   voiceGender: VoiceGender
-  /** key into the Animal component's artwork variants */
-  art: 'snowshoe-cat' | 'polar-bear' | 'ferret' | 'fox' | 'wolf' | 'black-cat' | 'squirrel'
+  /** speechSynthesis pitch/rate flavour per character */
+  pitch: number
+  rate: number
+  questId: string | null
+  bio: string[]
+  favourite: string
+  motto: string
 }
 
-export interface Choice {
+export interface QuestOption {
+  icon: string
   label: string
-  correct: boolean
-  /** gentle hint shown when this (wrong) choice is picked */
+  sub?: string
+  correct?: boolean
   hint?: string
 }
 
 export interface QuestStep {
-  id: string
-  /** story scene text narrated by the guide */
-  scene: string
-  prompt: string
-  choices: Choice[]
-  /** id of the next step, or null when this step completes the quest */
-  next: string | null
+  guide: string
+  wizard: string
+  narration: string
+  patron?: string
+  screenTitle: string
+  screenSub?: string
+  screenCard?: string
+  alertCard?: string
+  kind: 'choice' | 'input'
+  options?: QuestOption[]
+  inputLabel?: string
+  inputPlaceholder?: string
+  inputChips?: string[]
+  accept?: string[]
+  inputHint?: string
+  success: string
 }
 
 export interface Quest {
   id: string
   title: string
-  guideId: string
-  summary: string
+  skill: string
+  blurb: string
+  guide: string
   badge: string
+  recap: string[]
   steps: QuestStep[]
-}
-
-export interface CatalogItem {
-  title: string
-  author: string
-  isbn: string
-  keywords: string[]
-  shelf: string
 }
