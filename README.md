@@ -42,9 +42,18 @@ replica staff-client windows until your paws know the way by heart.
 - **No backend, no accounts, no patron data.** Everything runs in the
   browser; progress, metrics, voices, and theme live in `localStorage`,
   with a start-fresh option.
-- **Optional British voices.** A speaker toggle narrates with male/female
-  British-accented English via the browser's built-in speech synthesis
-  (exact voices depend on the visitor's device; it falls back gracefully).
+- **Optional British voices.** A speaker toggle narrates every line —
+  welcome, bios, quest/challenge narration, drill instructions and hints,
+  summaries — with pre-rendered MP3s in natural British voices (female
+  characters: Piper `en_GB-cori`; male characters: Piper `en_GB-alan`),
+  so it sounds the same on iPhone, Android, and desktop. Lines whose
+  names/titles/dates change per rep are rendered once with fixed generic
+  phrasing ("your patron", "the book", "the date shown"); the on-screen
+  text always shows the exact values. Audio loads lazily per line (never
+  preloaded) and is runtime-cached by the service worker after first
+  play. Anything not in the narration manifest falls back to the
+  device's British speech-synthesis voice, with the iOS tap-to-unlock
+  fix so voices work on iPhone.
 - **Light/dark themes** that follow the device automatically, with a
   button to pin a choice.
 - **Mobile-first**, bluish and cutesy outside the replica windows, and
@@ -112,8 +121,31 @@ The suite in `tests/` confirms behavior, including:
 - content integrity — seven friends with bios, five quests, exactly one
   correct choice per quest step;
 - British male/female voice selection and its fallback chain;
-- service worker — navigations network-first (cache `dewey-v3`) so a new
+- narration manifest — every inventoried spoken line (welcome, bios,
+  quests, challenge, drill instructions/shorts/hints, summaries) has a
+  real MP3 on disk in its guide's gender, templated lines rendered with
+  generic phrasing and no placeholders left;
+- service worker — navigations network-first (cache `dewey-v4`) so a new
   deploy reaches returning visitors, cached shell as offline fallback.
+
+## Regenerating narration audio
+
+After changing any spoken copy:
+
+```sh
+node scripts/narration-inventory.mjs   # rewrites scripts/narration-lines.json
+pip install piper-tts lameenc          # once
+python3 scripts/generate-narration.py  # renders only new/changed lines
+```
+
+The inventory enumerates every spoken line (drill queues are built many
+times so every rep/trap surfaces), masks dynamic values to placeholders,
+and classifies fixed vs templated lines. Generation synthesises each
+line in its guide character's British voice and rewrites
+`public/audio/manifest.json`. Kokoro (`bf_emma`/`bm_george`) was tried
+first for this and sounds lovely, but at ~14 chars/sec here the full
+inventory would take ~9 hours per voice; Piper renders the same text
+~10x faster, so Piper is what ships.
 
 ## Deploy to Cloudflare Pages (free, public)
 
@@ -165,14 +197,16 @@ src/
     genericShell.ts        generic toolbar/tabs/calendar/shell
     challenge.ts           boss-challenge scenarios and steps
   lib/progress.ts          unified state in localStorage, start-fresh
-  lib/speak.ts             narration via British voices
-  lib/voices.ts            British voice picking with fallback
+  lib/speak.ts             narration entry point per character
+  lib/narration.ts         MP3 manifest player + iOS unlock + fallback
+  lib/voices.ts            British voice picking for the fallback
   styles/tokens.css        global CSS variables (light + dark)
   styles/prototype.css     landing/gym theme + replica-window styling
   styles/global.css        imports + tiny global reset
 public/
+  audio/                   pre-rendered narration MP3s + manifest.json
   manifest.json            PWA manifest (Dewey icons, incl. maskable)
-  sw.js                    service worker (network-first, cache dewey-v3)
+  sw.js                    service worker (network-first, cache dewey-v4)
   icons/                   Dewey icon set
 docs/banner.svg            animated README banner (SMIL, no JS)
 tests/                     Vitest behavior suite

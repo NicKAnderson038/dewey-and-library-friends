@@ -17,13 +17,19 @@ describe('service worker update strategy', () => {
     expect(sw).toContain("caches.match('/index.html')")
   })
 
+  it('runtime-caches narration audio on first play, never precaches it', () => {
+    const shell = sw.slice(sw.indexOf('const SHELL'), sw.indexOf(']', sw.indexOf('const SHELL')))
+    expect(shell).not.toContain('/audio/')
+    expect(sw).toContain('/audio/')
+  })
+
   it('only caches successful responses', () => {
     expect(sw).toContain('response.ok')
   })
 })
 
 describe('service worker cache version', () => {
-  it('uses the dewey-v3 cache for the drills release', () => {
-    expect(sw).toContain("const CACHE = 'dewey-v3'")
+  it('uses the dewey-v4 cache for the narration release', () => {
+    expect(sw).toContain("const CACHE = 'dewey-v4'")
   })
 })

@@ -4,7 +4,10 @@
 // stale app shell forever; cache-first for other same-origin GETs (the
 // hashed JS/CSS bundles and icons), with the cached shell as the offline
 // fallback so the installed PWA still opens without a connection.
-const CACHE = 'dewey-v3'
+// Narration MP3s under /audio/ are runtime-cached on first play only —
+// never precached — so the shell stays small; /audio/manifest.json is
+// network-first like the PWA manifest so new lines arrive with deploys.
+const CACHE = 'dewey-v4'
 const SHELL = ['/', '/index.html', '/manifest.json', '/icons/dewey.svg', '/icons/icon-192.png', '/icons/icon-512.png']
 
 self.addEventListener('install', (event) => {

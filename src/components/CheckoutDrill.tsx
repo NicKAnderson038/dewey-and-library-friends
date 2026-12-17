@@ -10,7 +10,7 @@ import {
 } from '../drills/checkout'
 import { barcodeChip, drillOptionsHTML, wfShellHTML } from '../drills/replica'
 import type { DrillOption, RepResult } from '../drills/types'
-import { speak } from '../lib/speak'
+import { speak, unlockNarration } from '../lib/speak'
 import { DrillHeader, GuideBubble, RepDone, SessionDone, useFocusRing, useRepTimer } from './DrillChrome'
 
 type Step = 'wizard' | 'card' | 'blocked' | 'item' | 'hold' | 'special' | 'complete' | 'receipt' | 'repDone' | 'sessionDone'
@@ -492,7 +492,7 @@ export default function CheckoutDrill({ voicesOn, lifetimeReps, onRep, onSession
               guideLabel="Hazel · checkout coach"
               instruction={instruction}
               feedback={feedback}
-              onListen={() => speak(instruction, 'hazel')}
+              onListen={() => { unlockNarration(); speak(instruction, 'hazel') }}
               onHint={() => {
                 setHintsRep(hintsRep + 1)
                 const hint = hintText()

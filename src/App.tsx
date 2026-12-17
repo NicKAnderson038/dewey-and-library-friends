@@ -22,7 +22,7 @@ import {
   saveState,
   type AppState,
 } from './lib/progress'
-import { characterById, speak, stopSpeaking } from './lib/speak'
+import { characterById, speak, stopSpeaking, unlockNarration } from './lib/speak'
 
 type Screen =
   | { kind: 'home' }
@@ -277,7 +277,10 @@ export default function App() {
             onClick={() => {
               const on = !state.voices
               setState((s) => ({ ...s, voices: on }))
-              if (on) speak(WELCOME, 'dewey')
+              if (on) {
+                unlockNarration()
+                speak(WELCOME, 'dewey')
+              }
               else stopSpeaking()
             }}
           >
@@ -381,7 +384,7 @@ export default function App() {
                   <button
                     className="listen-btn"
                     type="button"
-                    onClick={() => speak(WELCOME, 'dewey')}
+                    onClick={() => { unlockNarration(); speak(WELCOME, 'dewey') }}
                   >
                     🔊 Listen to Dewey
                   </button>
@@ -699,12 +702,13 @@ export default function App() {
               <button
                 className="btn secondary small"
                 type="button"
-                onClick={() =>
+                onClick={() => {
+                  unlockNarration()
                   speak(
                     `Hello! I'm ${bio.name}, the ${bio.species.toLowerCase()}. ${bio.motto.replace(/[“”]/g, '')}`,
                     bio.id,
                   )
-                }
+                }}
               >
                 🔊 Hear {bio.name.split(' ').pop()} say hello
               </button>

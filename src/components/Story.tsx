@@ -4,7 +4,7 @@ import { CHALLENGE_SCENARIOS, buildChallengeSteps } from '../drills/challenge'
 import { fmtTime } from '../drills/builders'
 import type { ChallengeScenario } from '../drills/types'
 import type { Quest } from '../lib/types'
-import { characterById, speak } from '../lib/speak'
+import { characterById, speak, unlockNarration } from '../lib/speak'
 import { critterSVG } from './critter'
 import { useRepTimer } from './DrillChrome'
 
@@ -252,7 +252,7 @@ export function QuestPlayer({
             narration={step.narration}
             patron={step.patron}
             feedback={feedback}
-            onListen={() => speak(step.narration + (step.patron ? ' ' + step.patron : ''), step.guide)}
+            onListen={() => { unlockNarration(); speak(step.narration + (step.patron ? ' ' + step.patron : ''), step.guide) }}
           />
           <SystemWindow
             crumb={`Step ${stepIndex + 1} of ${quest.steps.length}`}
@@ -549,7 +549,7 @@ export function ChallengePlayer({
             narration={step.narration}
             patron={step.patron}
             feedback={feedback}
-            onListen={() => speak(step.narration + (step.patron ? ' ' + step.patron : ''), step.guide)}
+            onListen={() => { unlockNarration(); speak(step.narration + (step.patron ? ' ' + step.patron : ''), step.guide) }}
             onHint={() => {
               setHints(hints + 1)
               note(step.hint)

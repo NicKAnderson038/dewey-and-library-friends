@@ -1,28 +1,22 @@
 import { characters } from '../data/content'
-import { pickVoice } from './voices'
+import { speakLine, stopNarration, unlockNarration } from './narration'
 
 export const characterById = (id: string) =>
   characters.find((c) => c.id === id) ?? characters[0]
 
-/** Speak in the character's British voice (male/female per character). */
+/**
+ * Speak in the character's British voice: pre-rendered MP3 narration
+ * (female/male per character), falling back to the device's
+ * speechSynthesis voice for anything not in the manifest.
+ */
 export function speak(text: string, characterId = 'dewey'): void {
-  if (!('speechSynthesis' in window)) return
   const ch = characterById(characterId)
-  window.speechSynthesis.cancel()
-  const clean = text.replace(/["“”]/g, '').replace(/\s+/g, ' ').trim()
-  const u = new SpeechSynthesisUtterance(clean)
-  const voice = pickVoice(window.speechSynthesis.getVoices(), ch.voiceGender)
-  if (voice) {
-    u.voice = voice
-    u.lang = voice.lang
-  } else {
-    u.lang = 'en-GB'
-  }
-  u.pitch = ch.pitch
-  u.rate = ch.rate
-  window.speechSynthesis.speak(u)
+  speakLine(text, ch.voiceGender, ch.pitch, ch.rate)
 }
 
 export function stopSpeaking(): void {
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel()
+  stopNarration()
 }
+
+/** Call inside tap handlers (voices toggle, Listen buttons) for iOS. */
+export { unlockNarration }

@@ -34,7 +34,9 @@
     "preview": "vp preview",
     "test": "vp test run",
     "test:plain": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "narration:inventory": "node scripts/narration-inventory.mjs",
+    "narration:generate": "python3 scripts/generate-narration.py"
   },
   "type": "module",
   "version": "0.1.0"

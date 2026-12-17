@@ -3,7 +3,7 @@ import { GENERIC_DRILLS, drillPhase, esc, fmtTime } from '../drills/builders'
 import { G_TOOLBAR, gShellHTML } from '../drills/genericShell'
 import { barcodeChip, drillOptionsHTML } from '../drills/replica'
 import type { DrillStep, RepResult } from '../drills/types'
-import { characterById, speak } from '../lib/speak'
+import { characterById, speak, unlockNarration } from '../lib/speak'
 import { DrillHeader, GuideBubble, RepDone, SessionDone, useFocusRing, useRepTimer } from './DrillChrome'
 
 interface Props {
@@ -326,7 +326,7 @@ export default function GenericDrill({ drillId, voicesOn, lifetimeReps, onRep, o
               guideLabel={def.guideLabel}
               instruction={instruction}
               feedback={feedback}
-              onListen={() => speak(instruction, def.guide)}
+              onListen={() => { unlockNarration(); speak(instruction, def.guide) }}
               onHint={() => {
                 setHintsRep(hintsRep + 1)
                 const hint = step.hint ?? "One step at a time — you've got this."

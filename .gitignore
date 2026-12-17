@@ -16,3 +16,6 @@ coverage/
 # misc
 .DS_Store
 *.log
+
+# narration generation (voice models download on demand)
+scripts/.voices/
